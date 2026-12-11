@@ -136,6 +136,7 @@ enum Help {
                 ("Right-click", "Copy, Copy Translation, Pin, Delete"),
             ]),
             .text("Settings › History sets how many captures to keep and for how long, and whether to save pictures. Pinned captures are kept no matter what. With sync on, history goes to your other Macs end-to-end encrypted. Settings › Activity graphs how many captures you make."),
+            .text("Below the Activity graph, Day by Day shows a square for every day, darker on busier days, with your best day, captures per active day, longest streak and active days. Captures Add Up draws the running total, and Your Weekly Rhythm shows the average for each weekday, quiet days included. Hover over any of them for the numbers."),
         ]),
 
         HelpTopic(id: "shortcuts", title: "Keyboard Shortcuts", symbol: "keyboard", blocks: [

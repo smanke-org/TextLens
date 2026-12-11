@@ -92,6 +92,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if AgentSocket.isTestRun {
             _ = HistoryStore.shared
             AgentSocket.listen { await AgentRouter.handle($0) }
+            // `TEXTLENS_SETTINGS_TAB=Activity` also opens Settings on that pane, so a pane
+            // can be checked against the test copy's own history and activity.
+            if ProcessInfo.processInfo.environment["TEXTLENS_SETTINGS_TAB"] != nil { showSettings() }
             return
         }
         // A test run shares the installed app's settings, so it checks Help and stops

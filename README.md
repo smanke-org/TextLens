@@ -33,7 +33,7 @@ Requires macOS 26 or later.
 - **Watch an area**: get an alert when the text changes, or when a word shows up or goes away. Useful for a build status, a queue position or a price.
 - **QR and bar codes**: read a code to copy it, open a link, join Wi-Fi or add a contact, and make QR codes for a link or your Wi-Fi.
 - **History**: past captures and translations, with the picture of each. Search the text, pin what you want to keep, and sync it to your other Macs end-to-end encrypted.
-- **Activity**: Settings › Activity graphs how many captures you've made, on this Mac or across all your Macs.
+- **Activity**: Settings › Activity graphs how many captures you've made, with a day-by-day heatmap, a running total and your weekly rhythm, on this Mac or across all your Macs.
 - **Shortcuts and URLs**: change any shortcut in Settings › Shortcuts, or run actions from `textlens://` URLs.
 - **Private**: text recognition, translation and QR codes run entirely on your Mac, with no account, analytics or tracking.
 
@@ -72,7 +72,8 @@ files, read a copied picture, and make QR codes.
 Every shortcut's action can also be run from a URL, for ToolHUD, Shortcuts or scripts: `textlens://capture`,
 `recapture`, `qr`, `translate`, `live-translate`, `watch` and `history` (for example `open textlens://capture`).
 
-Settings › Activity graphs how many captures you've made. With "Sync settings with your other Macs" turned
+Settings › Activity graphs how many captures you've made, with a day-by-day heatmap, a running total and
+your weekly rhythm. With "Sync settings with your other Macs" turned
 on, it adds up the captures from every Mac that uses TextLens. Only the counts are shared through iCloud
 Drive, never what you captured.
 
