@@ -71,6 +71,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         AppAppearance.start()
+        // Captures per day for the HabitLens widget on iPhone; inert until the build carries
+        // the HabitLens CloudKit container. Same kinds as the Activity graph.
+        HabitPublisher.defaults = AppDefaults.store
+        HabitPublisher.shared.start(app: "textLens") { ActivityStore.shared.capturesPerDay() }
         let mainMenu = AppPresence.mainMenu(appName: AppInfo.name, settingsTitle: "Settings…",
                                             target: self, settings: #selector(showSettings))
         // Right below About in the app menu.
