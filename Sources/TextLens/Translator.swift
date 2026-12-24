@@ -126,6 +126,7 @@ enum TranslationDownloader {
             host.delegate = closer
             objc_setAssociatedObject(host, "closer", closer, .OBJC_ASSOCIATION_RETAIN)
             Self.window = host
+            AppPresence.willShowWindow()
             NSApp.activate(ignoringOtherApps: true)
             host.makeKeyAndOrderFront(nil)
         }

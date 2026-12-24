@@ -25,6 +25,7 @@ final class HistoryWindow: NSObject, NSWindowDelegate {
         }
         if let id { model.query = ""; model.kind = nil; model.selection = id }
         else if model.selection == nil { model.selection = HistoryStore.shared.entries.first?.id }
+        AppPresence.willShowWindow()
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
         HistorySync.shared.scan()

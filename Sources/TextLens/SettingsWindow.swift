@@ -29,6 +29,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
             #endif
         }
         if let tab, let tabs = window?.contentViewController as? SettingsTabs { tabs.select(tab) }
+        AppPresence.willShowWindow()
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
         #if !APPSTORE
@@ -487,6 +488,11 @@ struct GeneralSettings: View {
             AppearanceSection(appName: "TextLens") { SettingsSync.shared.localDidChange() }
             Section("Where TextLens appears") {
                 Toggle("Show in Dock", isOn: $presence.showInDock)
+                if !presence.showInDock {
+                    Text(AppPresence.dockNote)
+                        .font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Toggle("Show in menu bar", isOn: $presence.showInMenuBar)
                 #if !APPSTORE
                 Toggle("Put in ToolHUD’s menu while ToolHUD is running", isOn: $hub.foldIntoToolHUD)
